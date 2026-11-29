@@ -4,15 +4,214 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Pocket Boxer</title>
+  <title>Pocket Boxer · 赛博体感拳击</title>
   <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./landing.css" />
 </head>
 
-<body>
+<body class="landing-mode">
+  <!-- Cyberpunk Dynamic Landing Page -->
+  <div id="cyber-landing" class="cyber-landing">
+    <header class="cb-nav-shell">
+      <nav class="cb-nav-bar" aria-label="主导航">
+        <a href="#cb-top" class="cb-brand">
+          <span class="cb-brand-dot" aria-hidden="true"></span>
+          <span>POCKET BOXER</span>
+        </a>
+        <ul class="cb-nav-links">
+          <li><a href="#cb-top" class="cb-nav-link">动态主视觉</a></li>
+          <li><a href="#cb-modes" class="cb-nav-link">三大模式</a></li>
+          <li><a href="#cb-motion" class="cb-nav-link">体感原理 &amp; 扫码</a></li>
+        </ul>
+        <button type="button" class="cb-btn cb-btn-neon" data-enter-game>立即开打 →</button>
+      </nav>
+    </header>
+
+    <main id="cb-top">
+      <!-- Dynamic Animated Hero built on generated cyber-hero.jpg -->
+      <section class="cb-hero">
+        <div id="cb-art-stage" class="cb-art-stage" aria-hidden="true">
+          <img id="cb-art-img" class="cb-art-img" src="./assets/cyber-hero.jpg" alt="" />
+          <div class="cb-art-vignette"></div>
+          <div class="cb-art-scanlines"></div>
+        </div>
+        <canvas id="cb-fx-canvas" class="cb-fx-canvas" aria-hidden="true"></canvas>
+
+        <div class="cb-container cb-hero-grid">
+          <div class="cb-hero-copy">
+            <span class="cb-status-tag cb-mono">
+              <span class="cb-brand-dot" style="width:7px;height:7px;"></span>
+              <span>NEON MOTION BOXING · 广州黑客松三等奖</span>
+            </span>
+            <h1 class="cb-hero-title">POCKET<br>BOXER</h1>
+            <p class="cb-hero-sub">
+              握紧手机，短幅度挥出一拳——实时捕捉三轴加速度峰值，将你的挥拳瞬间转化为霓虹冲击波、三回合人机激战与实时 PVP 联机对决。
+            </p>
+            <div class="cb-hero-actions">
+              <button type="button" class="cb-btn cb-btn-neon cb-btn-lg" data-enter-game>
+                进入霓虹拳馆 →
+              </button>
+              <button type="button" id="cb-sim-punch" class="cb-btn cb-btn-cyan cb-btn-lg">
+                模拟挥拳冲击 [SPACE]
+              </button>
+            </div>
+          </div>
+
+          <!-- Live 3-Axis Telemetry HUD -->
+          <aside class="cb-hud-panel" aria-label="实时挥拳传感器遥测">
+            <div class="cb-hud-head cb-mono">
+              <span>MOTION TELEMETRY · XYZ</span>
+              <span style="color:#d7ff2f;">LIVE</span>
+            </div>
+            <div class="cb-hud-metrics">
+              <div class="cb-hud-cell">
+                <span class="cb-hud-label cb-mono">PEAK G</span>
+                <span id="cb-hud-gforce" class="cb-hud-val cyan">1.0G</span>
+              </div>
+              <div class="cb-hud-cell">
+                <span class="cb-hud-label cb-mono">COMBO</span>
+                <span id="cb-hud-combo" class="cb-hud-val lime">x0</span>
+              </div>
+              <div class="cb-hud-cell">
+                <span class="cb-hud-label cb-mono">RATING</span>
+                <span id="cb-hud-rating" class="cb-hud-val pink" style="font-size:15px;">READY</span>
+              </div>
+            </div>
+            <canvas id="cb-wave-canvas" class="cb-wave-canvas" width="340" height="54" aria-hidden="true"></canvas>
+            <div class="cb-hud-head cb-mono" style="font-size:11px;">
+              <span>点击「模拟挥拳冲击」或按空格键测试主图动态响应</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <hr class="cb-divider" />
+
+      <!-- Tagline Reveal -->
+      <section class="cb-tagline-sec">
+        <div class="cb-container">
+          <p id="cb-tagline-wrap" class="cb-tagline-text">
+            <span class="cb-tag-word">不需要外设手柄，</span>
+            <span class="cb-tag-word">打开浏览器握紧手机，</span>
+            <span class="cb-tag-word">把现实里的压力</span>
+            <span class="cb-tag-word" style="color:#17f1ff;">一拳打成霓虹碎片。</span>
+          </p>
+        </div>
+      </section>
+
+      <hr class="cb-divider" />
+
+      <!-- Three Core Modes -->
+      <section id="cb-modes" class="cb-section">
+        <div class="cb-container">
+          <div class="cb-sec-head">
+            <span class="cb-kicker cb-mono">01 · GAME MODES</span>
+            <h2 class="cb-sec-title">三种玩法，即点即打</h2>
+            <p class="cb-sec-desc">完整保留原有街机霓虹拳馆体验，移动端自动启用加速度传感器，桌面端自动切换蓄力模式。</p>
+          </div>
+
+          <div class="cb-modes-grid">
+            <article class="cb-mode-card">
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                <span class="cb-mode-num">MODE 01 · CALIBRATION</span>
+                <h3 class="cb-mode-title">出拳力度测试</h3>
+                <p class="cb-mode-desc">10 秒快速上手。校准静止基准后挥出一拳，实时计算 0–100 出拳指数、气势槽与赛博称号评级。</p>
+              </div>
+              <button type="button" class="cb-btn cb-btn-cyan" data-enter-game data-mode-target="btn-mode-test">
+                启动出拳测试 →
+              </button>
+            </article>
+
+            <article class="cb-mode-card pink">
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                <span class="cb-mode-num">MODE 02 · ARCADE BATTLE</span>
+                <h3 class="cb-mode-title">三回合人机对战</h3>
+                <p class="cb-mode-desc">自定义今天想打倒的现实烦恼（如早八、期末答辩），与赛博拳击机器人展开三回合攻防回放与 KO 终结。</p>
+              </div>
+              <button type="button" class="cb-btn cb-btn-neon" data-enter-game data-mode-target="btn-mode-battle">
+                进入人机对战 →
+              </button>
+            </article>
+
+            <article class="cb-mode-card lime">
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                <span class="cb-mode-num">MODE 03 · WEBSOCKET PVP</span>
+                <h3 class="cb-mode-title">PVP 在线对战 &amp; 观战</h3>
+                <p class="cb-mode-desc">支持房间码实时双人联机、BO3 与 Sudden Death 加时赛，以及公开观战大厅同步追踪战局。</p>
+              </div>
+              <button type="button" class="cb-btn" data-enter-game data-mode-target="btn-mode-pvp">
+                打开 PVP 大厅 →
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <hr class="cb-divider" />
+
+      <!-- Sensor Pipeline + Mobile QR -->
+      <section id="cb-motion" class="cb-section">
+        <div class="cb-container">
+          <div class="cb-sec-head">
+            <span class="cb-kicker cb-mono">02 · MOTION ENGINE &amp; MOBILE PLAY</span>
+            <h2 class="cb-sec-title">浏览器原生体感，扫码秒开拳局</h2>
+          </div>
+
+          <div class="cb-qr-grid">
+            <div class="cb-panel">
+              <div>
+                <div class="cb-step-row">
+                  <span class="cb-step-idx">01</span>
+                  <div>
+                    <div style="font-weight:600;color:#fff;margin-bottom:4px;">DeviceMotionEvent 静止基准校准</div>
+                    <div class="cb-mode-desc">自动消除不同手机重力分量与手持偏移，确保短幅度挥拳也能精准触发。</div>
+                  </div>
+                </div>
+                <div class="cb-step-row">
+                  <span class="cb-step-idx">02</span>
+                  <div>
+                    <div style="font-weight:600;color:#fff;margin-bottom:4px;">三轴加速度峰值曲线映射</div>
+                    <div class="cb-mode-desc">通过严格出拳评分曲线将爆发力映射为伤害值、气势槽和 S/A/B 级战绩评定。</div>
+                  </div>
+                </div>
+                <div class="cb-step-row">
+                  <span class="cb-step-idx">03</span>
+                  <div>
+                    <div style="font-weight:600;color:#fff;margin-bottom:4px;">零门槛桌面蓄力回退模式</div>
+                    <div class="cb-mode-desc">在没有陀螺仪的电脑浏览器上自动切换长按蓄力条，随时完整体验所有界面与对战流程。</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="cb-panel cb-qr-card">
+              <span class="cb-kicker cb-mono">MOBILE QUICK PLAY</span>
+              <div class="cb-qr-frame">
+                <img src="./pocketboxer-qr.png" alt="Pocket Boxer 手机扫码体验二维码" />
+              </div>
+              <p class="cb-mode-desc">手机扫码直接开启体感拳击，或在当前浏览器直接点击下方进入。</p>
+              <button type="button" class="cb-btn cb-btn-neon" data-enter-game>直接进入拳馆 →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="cb-footer">
+      <div class="cb-container">
+        <div class="cb-footer-row cb-mono">
+          <span>POCKET BOXER · NEON MOTION BOXING SIM</span>
+          <span>CYBERPUNK EDITION · MOBILE &amp; DESKTOP READY</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
   <div class="app-shell">
     <main id="app-container">
 
       <section id="screen-home" class="screen screen-home active">
+        <button type="button" id="btn-back-to-landing" class="cabinet-back-btn">← 返回赛博首页</button>
         <div class="screen-kicker screen-kicker-center">
           NEON BOXING SIM
         </div>
@@ -472,6 +671,7 @@
   </div>
 
   <script type="module" src="./src/app.js"></script>
+  <script src="./src/landing.js"></script>
   <script>
     // UI Animation Patch
     const observer = new MutationObserver((mutations) => {
